@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: ujian-online-api
+    env: php
+    region: singapore
+    plan: free
+    buildCommand: |
+      composer install --optimize-autoloader --no-dev
+      php artisan key:generate
+      php artisan config:cache
+      php artisan route:cache
+      php artisan view:cache
+    startCommand: bash start.sh
+    envVars:
+      - key: APP_NAME
+        value: "Ujian Online"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        sync: true
+      - key: APP_TIMEZONE
+        value: Asia/Jakarta
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: ujian-online-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ujian-online-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: ujian-online-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: ujian-online-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ujian-online-db
+          property: password
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: SANCTUM_STATEFUL_DOMAINS
+        sync: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: "*"
+
+databases:
+  - name: ujian-online-db
+    databaseName: ujian_online
+    plan: free
